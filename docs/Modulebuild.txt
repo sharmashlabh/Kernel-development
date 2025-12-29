@@ -1,0 +1,5 @@
+make -C ~/code/thirdparty/kernel-dev/linux-6.10.8 M=`pwd` modules
+busybox mount -t proc none /proc
+busybox mount -t devtmpfs none /dev
+insmod /root/hello.ko
+mknod /dev/SHLABHDEVICE c 247 0

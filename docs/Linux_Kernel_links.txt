@@ -1,0 +1,12 @@
+https://www.youtube.com/watch?v=QatE61Ynwrw&t=849s
+
+Ftrace  who called function
+dump_stack()
+objdump
+addr2line -
+
+
+https://training.linuxfoundation.org/training/a-beginners-guide-to-linux-kernel-development-lfd103/
+
+USER -> sharmashlabh2025
+Pass -> Jobs@2025

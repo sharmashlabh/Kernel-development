@@ -1,0 +1,28 @@
+qemu commands 
+
+to attach a external wifi adpater . us lspci find numbers and use below
+
+qemu-system-x86_64   -enable-kvm   -m 4G   -cdrom /home/shlabh/Downloads/kali-linux-2025.2-live-amd64.iso   -device qemu-xhci   -device usb-host,vendorid=0x148f,productid=0x5572
+
+
+
+
+QEMU & GDB connection:
+
+https://www.youtube.com/watch?v=ZlZDWeVL2LI
+build kernel compatible for gdb via menu config : disable address ramdomization, generate script for gdb .
+make scripts_gdb ( this will make scripts for gDB)
+echo "add-auto-load-safe-path {Linux_dir}" >> ~/.gdbinit (this tells gdb files are safe there )
+
+run Qemu:
+qemu-system-x86_64  -kernel ~/code/thirdparty/kernel-dev/linux-6.10.8/arch/x86/boot/bzImage   -initrd ~/code/thirdparty/kernel-dev/initramfs.cpio.gz   -append "console=ttyS0 rdinit=/bin/sh loglevel=8"   -nographic -s -S
+(-kernel shoulb be build as menotined above )
+(above command will wait for gdb to connect )
+
+open new terminal for gdb to function
+
+LINUX_DIR$ gdb ./vmlinux
+gdb>target remote:1234
+
+
+
